@@ -1,0 +1,8 @@
+*.vvp
+*.vcd
+simv
+simv.daidir/
+work/
+*.log
+dump.vcd
+dump_sv.vcd

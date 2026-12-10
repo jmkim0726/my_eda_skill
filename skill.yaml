@@ -1,0 +1,5 @@
+name: "my_eda_skill"
+title: "EDA Simulation"
+description: "Run Verilog and SystemVerilog simulation with VCS, Questa, Xcelium or Icarus Verilog and judge the result."
+category: "Work and knowledge"
+include_in_prompt: true
