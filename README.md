@@ -1,1 +1,76 @@
 # my_eda_skill
+
+A Muse skill for running Verilog and SystemVerilog simulation with VCS, Questa, Xcelium, or Icarus Verilog, and judging the result.
+
+## What it does
+
+- Picks one simulator per run and keeps its commands separate from the others.
+- Checks the design files, the testbench, the top module, the clock, the reset style, and the end condition before compiling.
+- Compiles, runs, and reports pass or fail from the testbench result and the log.
+- Points to the first error on a failure, and suggests checking the waveform, clock, reset, and enable signals before changing the design.
+
+## Supported simulators
+
+| Simulator | Use | Status |
+| --- | --- | --- |
+| VCS | Commercial run | Commands are the usual form; not verified in this environment |
+| Questa | Commercial run | Commands are the usual form; not verified in this environment |
+| Xcelium | Commercial run | Commands are the usual form; not verified in this environment |
+| Icarus Verilog | Local fallback when no commercial license is available | Verified on 2026-12-10 with Icarus Verilog 12.0 |
+
+Commercial simulator commands need verifying in your own EDA environment, including license and environment setup, before you rely on them.
+
+## Quick start
+
+Run the included counter example with Icarus Verilog:
+
+```bash
+cd examples
+SIMULATOR=iverilog ../scripts/run_sim.sh counter.v counter_tb.v
+```
+
+Expected output: `PASS: counter test passed`.
+
+The SystemVerilog counter works the same way:
+
+```bash
+cd examples
+SIMULATOR=iverilog ../scripts/run_sim.sh counter_sv.sv counter_tb.sv
+```
+
+Expected output: `PASS: SystemVerilog counter test passed`.
+
+For a commercial simulator, set `SIMULATOR` to `vcs`, `questa`, or `xcelium` and run the same script with your design and testbench files. See the matching file in `references/` for the exact commands.
+
+## Repository structure
+
+```text
+my_eda_skill/
+  SKILL.md                  # The skill: how to run a simulation, step by step
+  skill.yaml                # Skill metadata: name, title, description, category
+  README.md                 # This file
+  scripts/run_sim.sh        # One command for a whole run: SIMULATOR=vcs|questa|xcelium|iverilog
+  references/
+    simulators.md           # Index: which reference file to read for each simulator
+    vcs.md                  # VCS compile and run
+    questa.md               # Questa compile and run
+    xcelium.md              # Xcelium compile and run
+    iverilog.md             # Icarus Verilog compile and run (fallback)
+    systemverilog.md        # SystemVerilog notes
+  examples/
+    counter.v               # 4-bit counter with clock, active-low reset, enable
+    counter_tb.v            # Testbench: count 1, count 5, hold when disabled
+    counter_sv.sv           # Parameterized SystemVerilog counter
+    counter_tb.sv           # SystemVerilog testbench for the same behavior
+```
+
+## References as knowledge chunks
+
+Each file in `references/` covers one topic, so it can be read alone or used as one knowledge chunk later. `references/simulators.md` is the index; `SKILL.md` points at the file for the chosen simulator instead of repeating every command.
+
+## Notes
+
+- One simulator per run. Do not mix commands from different simulators.
+- Icarus Verilog has limited SystemVerilog support. Prefer a commercial simulator for SystemVerilog testbenches.
+- Treat X or Z on a checked output as a failure, and check reset and initialization first.
+- Simulation outputs (`*.vvp`, `*.vcd`, `simv`, `work/`, logs) are ignored by `.gitignore`.
