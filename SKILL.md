@@ -5,7 +5,9 @@
 - Ask the user which simulator to use when it is not given.
 - Use `vcs`, `questa` or `xcelium` for a commercial run.
 - Use `iverilog` only as a local fallback when no commercial license is available.
-- Read `references/simulators.md` for the exact command for the chosen simulator.
+- Read the file for the chosen simulator in `references/` for the exact command.
+- Use `references/vcs.md` for VCS, `references/questa.md` for Questa, `references/xcelium.md` for Xcelium or `references/iverilog.md` for Icarus Verilog.
+- Read `references/systemverilog.md` when the run uses SystemVerilog.
 - Keep one simulator per run and do not mix commands from different simulators.
 
 ## Check the inputs
@@ -18,7 +20,7 @@
 
 ## Compile and run
 
-- Run the compile step from `references/simulators.md` for the chosen simulator.
+- Run the compile step from the file for the chosen simulator in `references/`.
 - Stop on the first compile error and report the file, the line and the message.
 - Run the simulation only after a clean compile.
 - Save the log, the waveform file and the output directory with the run name.
