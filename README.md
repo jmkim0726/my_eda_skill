@@ -40,6 +40,32 @@ SIMULATOR=iverilog ../scripts/run_sim.sh counter_sv.sv counter_tb.sv
 
 Expected output: `PASS: SystemVerilog counter test passed`.
 
+The adder example works the same way, with carry and overflow cases:
+
+```bash
+cd examples
+SIMULATOR=iverilog ../scripts/run_sim.sh adder.v adder_tb.v
+```
+
+Expected output: `PASS: adder test passed`.
+
+The '101' sequence detector covers a state machine, including overlapping sequences and reset in the middle of a sequence:
+
+```bash
+cd examples
+SIMULATOR=iverilog ../scripts/run_sim.sh seq101.v seq101_tb.v
+```
+
+Expected output: `PASS: seq101 test passed`.
+
+Run every example at once from the repository root:
+
+```bash
+SIMULATOR=iverilog ./scripts/run_all.sh
+```
+
+Expected output: `--- summary: 4 passed, 0 failed ---`.
+
 For a commercial simulator, set `SIMULATOR` to `vcs`, `questa`, or `xcelium` and run the same script with your design and testbench files. See the matching file in `references/` for the exact commands.
 
 ## Repository structure
@@ -50,6 +76,7 @@ my_eda_skill/
   skill.yaml                # Skill metadata: name, title, description, category
   README.md                 # This file
   scripts/run_sim.sh        # One command for a whole run: SIMULATOR=vcs|questa|xcelium|iverilog
+  scripts/run_all.sh        # Run every example and print a pass/fail summary
   references/
     simulators.md           # Index: which reference file to read for each simulator
     vcs.md                  # VCS compile and run
@@ -62,6 +89,10 @@ my_eda_skill/
     counter_tb.v            # Testbench: count 1, count 5, hold when disabled
     counter_sv.sv           # Parameterized SystemVerilog counter
     counter_tb.sv           # SystemVerilog testbench for the same behavior
+    adder.v                 # 8-bit adder with carry out
+    adder_tb.v              # Self-checking testbench: zero, carry-in, overflow
+    seq101.v                # '101' sequence detector with overlap
+    seq101_tb.v             # Self-checking testbench: overlap, no-detect, mid-sequence reset
 ```
 
 ## References as knowledge chunks
