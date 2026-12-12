@@ -8,6 +8,7 @@
 - Read the file for the chosen simulator in `references/` for the exact command.
 - Use `references/vcs.md` for VCS, `references/questa.md` for Questa, `references/xcelium.md` for Xcelium or `references/iverilog.md` for Icarus Verilog.
 - Read `references/systemverilog.md` when the run uses SystemVerilog.
+- Read `references/verification-checklist.md` before a commercial run to see which commands are verified and which still need a commercial environment.
 - Keep one simulator per run and do not mix commands from different simulators.
 
 ## Check the inputs
@@ -25,6 +26,7 @@
 - Run the simulation only after a clean compile.
 - Save the log, the waveform file and the output directory with the run name.
 - Use `scripts/run_sim.sh` when the user wants one command for the whole run.
+- Use `scripts/run_commercial_examples.sh` to run the four examples on one commercial simulator.
 
 ## Judge the result
 

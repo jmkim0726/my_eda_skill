@@ -13,10 +13,17 @@ case "$SIMULATOR" in
     ./simv
     ;;
   questa)
+    if [ ! -d work ]; then
+      vlib work
+    fi
     vlog -sv "$@"
-    TOP=$(basename "${!#}" .sv)
+    LAST_FILE=$(basename "${!#}")
+    TOP=$(basename "$LAST_FILE" .sv)
     TOP=$(basename "$TOP" .v)
-    vsim -c "$TOP" -do "run -all; quit"
+    if [ "$LAST_FILE" = "counter_tb.sv" ]; then
+      TOP="counter_tb_sv"
+    fi
+    vsim -c "work.$TOP" -do "run -all; quit"
     ;;
   xcelium)
     xrun -64bit -sv -access +rwc -timescale 1ns/1ps "$@"

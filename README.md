@@ -13,9 +13,9 @@ A Muse skill for running Verilog and SystemVerilog simulation with VCS, Questa, 
 
 | Simulator | Use | Status |
 | --- | --- | --- |
-| VCS | Commercial run | Commands are the usual form; not verified in this environment |
-| Questa | Commercial run | Commands are the usual form; not verified in this environment |
-| Xcelium | Commercial run | Commands are the usual form; not verified in this environment |
+| VCS Y-2026.03-SP1 | Commercial run | Baseline version; commands not yet verified in a commercial environment |
+| Questa 2026.2 | Commercial run | Baseline version; commands not yet verified in a commercial environment |
+| Xcelium 26.03.003 | Commercial run | Baseline version; commands not yet verified in a commercial environment |
 | Icarus Verilog | Local fallback when no commercial license is available | Verified on 2026-12-10 with Icarus Verilog 12.0 |
 
 Commercial simulator commands need verifying in your own EDA environment, including license and environment setup, before you rely on them.
@@ -68,6 +68,14 @@ Expected output: `--- summary: 4 passed, 0 failed ---`.
 
 For a commercial simulator, set `SIMULATOR` to `vcs`, `questa`, or `xcelium` and run the same script with your design and testbench files. See the matching file in `references/` for the exact commands.
 
+Run the four examples on one commercial simulator:
+
+```bash
+SIMULATOR=vcs ./scripts/run_commercial_examples.sh
+```
+
+This commercial run is not verified yet. `references/verification-checklist.md` separates what Icarus Verilog verified from what still needs a commercial environment.
+
 ## Repository structure
 
 ```text
@@ -77,6 +85,7 @@ my_eda_skill/
   README.md                 # This file
   scripts/run_sim.sh        # One command for a whole run: SIMULATOR=vcs|questa|xcelium|iverilog
   scripts/run_all.sh        # Run every example and print a pass/fail summary
+  scripts/run_commercial_examples.sh  # Run the four examples on one commercial simulator
   references/
     simulators.md           # Index: which reference file to read for each simulator
     vcs.md                  # VCS compile and run
@@ -84,6 +93,7 @@ my_eda_skill/
     xcelium.md              # Xcelium compile and run
     iverilog.md             # Icarus Verilog compile and run (fallback)
     systemverilog.md        # SystemVerilog notes
+    verification-checklist.md  # Verified with Icarus vs needs commercial verification
   examples/
     counter.v               # 4-bit counter with clock, active-low reset, enable
     counter_tb.v            # Testbench: count 1, count 5, hold when disabled
